@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+
+        h2 {
+            font-family: Comic Sans MS;
+        }
+
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <h1 class="text-center mt-2">Introduction to Streamlit</h1>
+    <div class="container mt3" style="line-height: 2.5rem;">
+        <p style="line-height: 2.5rem;">
+            Have you ever written a Python script that performs a useful task? Maybe calculates something, processes data, or makes decisions, but then you think, "I wish I could share this with my friends, but they don't know how to run Python code."
+<br>That's exactly the problem <b style="color: blueviolet;">Streamlit</b> solves!
+
+        </p>
+        <br>
+
+        <h2 style="color: rgb(221, 56, 38); text-align: center;">
+            <u>What is Streamlit?</u> <img style="margin-top: 0;" width="6%" src="./images/Image_0.png" alt="">
+        </h2>
+        <p style="line-height: 2.5rem;">
+            <b style="color: blueviolet;">Streamlit</b> is a Python library that turns Python scripts into beautiful, interactive web apps in just a few lines of code.
+<br>In Streamlit, almost everything you see on the page, whether it's a title, a button, or a slider, is referred to as a <b style="color: blueviolet;">widget</b>.
+<br>There are three main types of widgets you’ll commonly use:
+
+        </p>
+        <ul>
+            <li>
+                <b style="color: blueviolet;">Output Widgets (used to display content)</b>
+<br>Common examples include:
+<ul>
+    <li><b>st.title()</b> – displays the main title</li>
+    <li><b>st.markdown()</b> – shows formatted text using Markdown</li>
+    <li><b>st.success() and st.error()</b> – show feedback messages in color boxes</li>
+</ul>
+
+            </li>
+            <li>
+                <b style="color: blueviolet;">Input Widgets (used to collect user input)</b>
+<br>Common examples include:
+<ul>
+    <li><b>st.text_input()</b> – for text input</li>
+    <li><b>st.number_input()</b> – for numerical input</li>
+    <li><b>st.radio()</b> – for multiple-choice</li>
+    <li><b>st.button()</b> – for actions</li>
+</ul>
+
+            </li>
+            <li>
+                <b style="color: blueviolet;">Layout Widgets (used to organize your app)</b>
+<br>For example:
+<ul>
+    <li><b>st.sidebar</b> – moves widgets into the sidebar</li>
+    <li>Other layout tools include st.columns() and st.expander() (we’ll learn them later)</li>
+</ul>
+
+            </li>
+        </ul>
+        <br>
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Why Do So Many People Love Using Streamlit?</u></h2>
+        <ul style="line-height: 2.5rem;">
+            <li><b style="color: blueviolet;">No Web Development Knowledge Required:</b> You don't need to learn HTML, CSS, or JavaScript. If you know Python, you can build web apps.</li>
+            <li><b style="color: blueviolet;">Instant Results:</b> As soon as you save your code, your app updates live in the browser. No refresh is needed!</li>
+            <li><b style="color: blueviolet;">Beautiful by Default:</b> Your apps look professional without any design work from you.</li>
+            <li><b style="color: blueviolet;">Interactive Widgets:</b> Buttons, sliders, text inputs, file uploads - all with just one line of code.</li>
+            <li><b style="color: blueviolet;">Easy Sharing:</b> Deploy your apps online, allowing anyone to use them</li>
+        </ul>
+        <br>
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Real World Applications of Streamlit</u></h2>
+        <ul style="line-height: 2.5rem;">
+            <li>
+                <b style="color: blueviolet;">Data Science Dashboards:</b> Companies use them to create interactive charts and reports
+                <br><img width="18%" src="./images/Image_1.png" alt="">
+            </li>
+           <br> <li>
+                <b style="color: blueviolet;">Machine Learning Apps:</b> Turn your AI models into user-friendly interfaces
+                <br><img width="18%" src="./images/Image_2.png" alt="">
+            </li>
+            <br><li>
+                <b style="color: blueviolet;">Internal Tools:</b> HR systems, inventory trackers, calculators for businesses
+            <br><img width="18%" src="./images/Image_3.png" alt="">
+            </li>
+            <br><li>
+                <b style="color: blueviolet;">Educational Tools:</b> Interactive learning apps and demonstrations
+            <br><img width="18%" src="./images/Image_4.png" alt="">
+            </li>
+        </ul>
+        <br>
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>What are we Building Today?</u></h2>
+
+        <p>
+            Today, we will create an <b style="color: blueviolet;">About You</b> web app that:
+        </p>
+        <ul>
+            <li>Asks users about themselves (name, age, favorite color, dreams)</li>
+            <li>Collects and displays their info</li>
+            <li>Gives them a summary based on their inputs</li>
+        </ul>
+        <p>
+            Let’s get started!
+        </p>
+        <br>
+        <h2 style="color: rgb(221, 56, 38); text-align: center;"><u>Building The About You App</u></h2>
+        <p>
+            <b style="color: rgb(14, 160, 177);">Step 1: Create a Project Folder and File</b>
+<br>Create a new folder and name it <b>AboutYouApp</b>. Inside the folder, create a file named <b>app.py</b>
+<br><img width="20%" src="./images/Image_5.png" alt="">
+<br><br><b style="color: rgb(14, 160, 177);">Step 2: Install Streamlit</b>
+<br>Open your terminal and run:
+
+        </p>
+        <p>
+            <b style="color: blueviolet;">pip install streamlit</b>
+            <br><img width="65%" src="./images/Image_6.png" alt="">
+        </p>
+
+        <p>
+            We’re ready to build!
+        </p>
+        <p>
+            <b style="color: rgb(14, 160, 177);">Step 3: Import Streamlit</b>
+<br>Let’s begin by importing <b style="color: blueviolet;">streamlit</b> as <b style="color: blueviolet;">st</b> so that we can use its functions.
+<br><img width="25%" src="./images/Image_7.png" alt="">
+
+<br><br><b style="color: rgb(14, 160, 177);">Step 4: Run your Streamlit App</b>
+<br>Even though we haven’t added any content yet, let’s run the app to make sure everything is set up properly.
+<br>To run the code, we need to give the following command:
+<br><b style="color: blueviolet;">streamlit run app_name.py</b>
+
+        </p>
+        <ul>
+            <li><b>streamlit:</b> This is the command-line tool that runs your Streamlit apps.</li>
+            <li><b>run:</b> This tells Streamlit to start executing the specified Python file as an app.</li>
+            <li><b>app_name.py:</b> This is the name of your Python script containing the app code.</li>
+        </ul>
+        <p>
+           Let’s use this command to run the code.
+<br><img width="55%" src="./images/Image_8.png" alt="">
+<br>After running the command, Streamlit starts a <b>local development server</b> on your machine (usually at <span style="color: blue;"><u>http://localhost:8501</u></span>). This means the app is running only on your computer for now, not on the internet. 
+<br><b style="color: blue;">Output:</b>
+<br><img width="25%" src="./images/Image_9.png" alt="">
+
+<br>To completely exit the app and stop the local server, press <b style="color: blueviolet;">Ctrl+C</b> in the terminal where it’s running. Alternatively, you can click the <b style="color: blueviolet;">trash bin icon</b> at the top right corner of the terminal to close it.
+<br><br><b style="color: rgb(14, 160, 177);">Step 5: Set Up App Layout and Page Settings</b>
+<br>Let’s customize the text and icon in the browser tab using <b style="color: blueviolet;">st.set_page_config()</b>.
+<br><img width="25%" src="./images/Image_10.png" alt="">
+<br><b style="color: blueviolet;">st.set_page_config():</b> This command configures the overall settings of your Streamlit app, such as the title shown in the browser tab, the layout width of the app, and the icon displayed in the browser tab.
+<br><b style="color: rgb(27, 184, 27);"><u>Syntax:</u></b> st.set_page_config(page_title, layout, page_icon) 
+        </p>
+        <ul>
+            <li><b>page_title:</b> String - Text shown in browser tab (any text)</li>
+            <li><b>layout:</b> String - "centered" (default) or "wide"</li>
+            <li><b>page_icon:</b> String - Emoji (🏥) or URL to image file</li>
+        </ul>
+        <p>
+            <b style="color: red;">Note:</b> This <b>MUST</b> be the very first Streamlit command in your file!
+
+<br>In our app, we will give the title <b>About You</b>, the icon as 👤, and use the default <b>layout</b>.
+<br>Let’s write the code for it.
+<br><img width="45%" src="./images/Image_11.png" alt="">
+<br>Let’s check the output.
+<br><b style="color: blue;">Output:</b>
+<br><img width="40%" src="./images/Image_12.png" alt="">
+<br>Click <b>"Always rerun"</b> so your app updates automatically every time you make changes to the code!
+<br>Once we click on <b>"Always rerun"</b>, this is how the web page will look.
+<br><img width="40%" src="./images/Image_13.png" alt="">
+
+
+<br><br><b style="color: rgb(14, 160, 177);">Step 6: Add a Title to the App</b>
+<br>Let’s add a big, bold title at the top, and for that, we will use <b style="color: blueviolet;">st.title()</b>
+<br><b style="color: blueviolet;">st.title():</b> Creates a large, bold title on the app page.
+<br><b style="color: rgb(27, 184, 27);"><u>Syntax:</u></b> st.title("Your Title Text Here")
+<br>Let’s add the title "Help us to know you better"
+<br><img width="35%" src="./images/Image_14.png" alt="">
+<br><b style="color: blue;">Output:</b>
+<br><img width="25%" src="./images/Image_15.png" alt="">
+
+
+<br><br><b style="color: rgb(14, 160, 177);">Step 7: Add an Introductory Message with Formatting</b>
+<br>To explain what info we want from the user, we’ll add a formatted introduction using <b style="color: blueviolet;">st.markdown()</b>
+<br><b style="color: blueviolet;">st.markdown():</b> Displays formatted text using Markdown syntax. It’s perfect for writing instructions, tips, bullet points, links, or adding emphasis (like bold or italic).
+<br><b style="color: rgb(27, 184, 27);"><u>Syntax:</u></b> st.markdown("Your formatted text goes here")
+        </p>
+        <ul>
+            <li>Make <b>bold </b>text using **<b>double asterisks</b>**</li>
+            <li>Add <b>italic</b> text using *<b>single asterisks</b>*</li>
+            <li>Create bullet points using - or *</li>
+            <li>Add links like <b>[Click here](https://example.com)</b></li>
+        </ul>
+        <p>
+            Here is how we want the text to be displayed:
+<br><b>Welcome! 👋 </b>
+<br><i>Before we start, here are a few things we’re curious about:</i>
+        </p>
+        <ul>
+            <li><b>Who you are 🧍</b></li>
+            <li><b>What you love ❤️</b></li>
+            <li><b>What you dream about 🌟</b></li>
+        </ul>
+        <p>
+            Let’s display it using <b>st.markdown()</b>
+            <br><img width="45%" src="./images/Image_16.png" alt="">
+        </p>
+        <p>
+            <b style="color: rgb(14, 160, 177);">Step 8: Add a Heading for Basic Info</b>
+<br>Let’s add a heading for the section where users enter their basic information, such as name and age. We will use <b style="color: blueviolet;">st.header()</b> for this.
+<br><b style="color: blueviolet;">st.header():</b> Creates a medium-sized header, smaller than title but larger than subheader.
+<br><b style="color: rgb(27, 184, 27);"><u>Syntax:</u></b> st.header("Your Header Text")
+<br>Let’s add a header for the basic information section.
+<br><img width="45%" src="./images/Image_17.png" alt="">
+<br><b style="color: blue;">Output:</b>
+<br><img width="45%" src="./images/Image_18.png" alt="">
+        </p>
+        <p>
+            <b style="color: rgb(14, 160, 177);">Step 9: Add Input Fields for Name and Age</b>
+<br>Now, we need to collect the user’s name, and for that we will use <b style="color: blueviolet;">st.text_input()</b>
+<br><b style="color: blueviolet;">st.text_input():</b> Creates a text input box where users can type text.
+<br><b style="color: rgb(27, 184, 27);"><u>Syntax:</u></b> variable = st.text_input("Label", placeholder="Hint text")
+
+        </p>
+        <ul>
+            <li><b>label</b>(String): The text label shown above the input box</li>
+            <li><b>placeholder</b>(String): Gray hint text shown when input is empty</li>
+        </ul>
+        <P>
+           Let’s take the name as input from the user and store it in the variable <b>name</b>. 
+           <br><img width="45%" src="./images/Image_19.png" alt="">
+           <br><b style="color: blue;">Output:</b>
+           <br><img width="45%" src="./images/Image_20.png" alt="">
+        </P>
+        <p>
+            Next, we will take age as input using <b style="color: blueviolet;">st.number_input()</b>
+<br><b style="color: blueviolet;">st.number_input():</b> Creates a number input field with +/- buttons for easy value adjustment.
+<br><b style="color: rgb(27, 184, 27);"><u>Syntax:</u></b> variable = st.number_input("Label", min_value=0, max_value=100, value=0, step=1)
+        </p>
+        <ul>
+            <li><b>label</b>(String): Text shown above the input</li>
+            <li><b>min_value</b>(Number): Minimum allowed value (can be int or float)</li>
+            <li><b>max_value</b>(Number): Maximum allowed value (can be int or float)</li>
+            <li><b>value</b>(Number): Default starting value</li>
+            <li><b>step</b>(Number): How much the value changes with each +/- click (e.g., 1, 0.5, 0.1)</li>
+        </ul>
+        <p>
+            Let’s take the user’s age as input using <b>st.number_input()</b>. The <b>label</b> will be "How old are you?", with <b>min_value</b> as 0 and <b>max_value</b> as 120. We’ll store the input in a variable named <b>age</b>.
+            <br><img width="45%" src="./images/Image_21.png" alt="">
+            <br><b style="color: blue;">Output:</b>
+            <br><img width="45%" src="./images/Image_22.png" alt="">
+        </p>
+        <p>
+            <b style="color: rgb(14, 160, 177);">Step 10: Add a Heading and Inputs for Favourites</b>
+<br><b style="color: blueviolet;">Adding a heading for the favorites section</b>
+<br>Let’s create the “Your Favourites” section where users can pick their favourite color and share their favourite food.
+<br>Let’s first add a heading for this section using <b>st.header()</b>
+<br><img width="45%" src="./images/Image_23.png" alt="">
+<br><b style="color: blue;">Output:</b>
+<br><img width="45%" src="./images/Image_24.png" alt="">
+        </p>
+        <p>
+           <b style="color: blueviolet;">Picking a favourite color using the color picker</b>
+<br>Instead of making user type their favourite color, we will make them pick their favorite color visually using the <b style="color: blueviolet;">st.color_picker()</b>
+<br><b style="color: blueviolet;">st.color_picker():</b> It displays a color picker widget that lets users select a color visually and returns the selected color as a hexadecimal color code string.
+<br><b style="color: rgb(27, 184, 27);"><u>Syntax:</u></b>
+<br>st.color_picker(label, value='#000000', key=None)
+ 
+        </p>
+        <ul>
+            <li><b>label (string):</b> The label displayed above the color picker widget, describing what color to pick.</li>
+            <li><b>value (string, optional):</b> The default color shown in the picker, specified as a hex color code (e.g., '#ff0000' for red). Default is black ('#000000').</li>
+            <li><b>key (string, optional):</b> An optional unique key for the widget if you have multiple color pickers.</li>
+        </ul>
+        <p>
+          <b style="color: red;"> What is a hex color code string?</b>
+<br>A hex color code string starts with <b>#</b> and uses six characters to represent color: the first two for red, the next two for green, and the last two for blue. Each pair ranges from <b>00</b> (none) to <b>FF</b> (full intensity).
+<br>Let’s add the <b>st.color_picker()</b> with label “What is your favorite color?” and store the selected color in the variable <b>fav_color</b>. 
+<br><img width="45%" src="./images/Image_25.png" alt="">
+<br><b style="color: blue;">Output:</b>
+<br><img width="45%" src="./images/Image_26.gif" alt="">
+        </p>
+        <p>
+           <b style="color: blueviolet;">Taking the user’s favourite food as input</b>
+
+<br>Let’s ask use their favourite food using <b>st.text_input()</b> and save their response in the variable <b>fav_food</b>. 
+<br><img width="45%" src="./images/Image_27.png" alt="">
+<br><b style="color: blue;">Output:</b>
+<br><img width="45%" src="./images/Image_28.png" alt="">
+        </p>
+
+        <p>
+          <b style="color: rgb(14, 160, 177);">Step 11: Add a Heading and Input for Dreams</b>
+<br><b style="color: blueviolet;">Adding a heading for the dreams section</b>
+<br>Let’s now create the Your Dreams section, where users can share their big dreams or goals.
+<br>We’ll start with a heading using <b>st.header()</b> to introduce this section.
+<br><img width="45%" src="./images/Image_29.png" alt="">  
+<br><b style="color: blue;">Output:</b>
+<br><img width="45%" src="./images/Image_30.png" alt="">
+        </p>
+
+        <p>
+            <b style="color: blueviolet;">Taking the user’s dream as input</b>
+<br>Let’s ask the user their dream using <b>st.text_input()</b> and save their response in the variable <b>dream</b>.
+<br><img width="45%" src="./images/Image_31.png" alt="">
+<br><b style="color: blue;">Output:</b>
+<br><img width="45%" src="./images/Image_32.png" alt="">
+        </p>
+        <p>
+        <b style="color: rgb(14, 160, 177);">Step 12: Display a Summary of User Inputs</b>
+<br><b style="color: blueviolet;">Add a subheader for the summary</b>
+<br>Let’s add a subheader to introduce the summary section. We will use <b style="color: blueviolet;">st.subheader()</b> for this.
+<br><b style="color: blueviolet;">st.subheader():</b> Creates a medium-sized header, smaller than the main title but larger than regular text.
+<br><b style="color: rgb(27, 184, 27);"><u>Syntax:</u></b> st.subheader("Your subheader text")
+<br>Let’s add "Your Summary" as a subheader.
+<br><img width="45%" src="./images/Image_33.png" alt="">
+<br><b style="color: blue;">Output:</b>
+<br><img width="45%" src="./images/Image_34.png" alt="">
+    
+        </p>
+        <p>
+            <b style="color: blueviolet;">Display User Inputs</b>
+<br>We want to show the user’s information only after they have entered all the details we asked for: name, age, favorite color, favorite food, and dream. To do this, we will use a simple <b>if</b> statement that checks whether all the input variables have values.
+<br><img width="45%" src="./images/Image_35.png" alt="">
+<br>In this code:
+
+        </p>
+        <ul>
+            <li>
+                The if condition checks each variable from left to right.
+                <ul>
+                    <li>For string inputs like name, fav_color, fav_food, and dream, <b>an empty string</b> counts as <b>False</b></li>
+                    <li>For string inputs, any <b>non-empty</b> string counts as <b>True</b></li>
+                    <li>For numeric inputs like age, a value of <b>zero</b> is considered <b>False</b></li>
+                    <li>For numeric inputs, any number <b>other than zero</b> is considered <b>True</b></li>
+                </ul>
+            </li>
+        </ul>
+        <p>
+          Now, let’s display all the user information collected so far inside the if block using <b style="color: blueviolet;">st.write()</b>.
+<br><b style="color: blueviolet;">st.write():</b> It is Streamlit’s most versatile function to display content on the app. It can handle text, numbers, variables, dataframes, images, and even Markdown, all in one command.
+<br><b style="color: rgb(27, 184, 27);"><u>Syntax:</u></b>
+<br>st.write(content)
+  
+        </p>
+        <ul>
+            <li><b>content:</b> This can be a string, number, variable, list, dataframe, or even multiple arguments separated by commas</li>
+        </ul>
+        <p>
+            Let’s put this into action and display all the user information we’ve collected so far using <b>st.write()</b>.
+            <br><img width="45%" src="./images/Image_36.png" alt="">
+            <br>If all the information is provided, we display it. Otherwise, in the <b>else</b> block, we will use <b>st.write()</b> to show a message prompting the user to complete all fields.
+            <br><img width="45%" src="./images/Image_37.png" alt="">
+            <br><b style="color: blue;">Output:</b>
+            <br><img width="45%" src="./images/Image_38.gif" alt="">
+            <br><br>
+            <b>Complete Code:</b>
+            <br><img width="45%" src="./images/Image_39.png" alt="">
+        </p>
+        <br>
+    </div>
+
+    <!-- Modals -->
+    <br><br>
+
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
